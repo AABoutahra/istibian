@@ -55,6 +55,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </header>
 <main>
 <div id="warn" class="warn hide">لم يُضبط رابط الجدول (SHEET_URL) بعد، لن تُسجَّل الإجابات.</div>
+<div id="srv" class="warn hide">⚠️ تعذّر الاتصال بخادم الاستبيان، فقد لا تُحفظ إجابتك. حدّث الصفحة بعد قليل أو أبلغ الأستاذ.</div>
 <section class="card">
   <div id="thx" class="thanks hide">✓ تم تسجيل اختيارك، شكرًا لك. يمكنك تعديله بإعادة الإرسال بالاسم نفسه.</div>
   <div id="cls" class="warn hide">🔒 أُغلق الاستبيان، شكرًا لمن شارك. سيعلن الأستاذ الموعد قريبًا.</div>
@@ -142,10 +143,12 @@ $("name").oninput=check;
 $("clr").onclick=()=>{sel.clear();render();check()};
 
 async function load(){
-  if(!SHEET_URL)return;
-  try{const r=await fetch(SHEET_URL+"?action=td_counts&t="+Date.now());data=await r.json();
+  if(!SHEET_URL)return false;
+  try{const r=await fetch(SHEET_URL+"?action=td_counts&t="+Date.now());const d=await r.json();
+    if(!d||!d.n)throw 0;
+    data=d;$("srv").classList.add("hide");
     if(data.closed){isClosed=true;$("cls").classList.remove("hide");check()}
-    render()}catch(e){}
+    render();return true}catch(e){$("srv").classList.remove("hide");return false}
 }
 $("send").onclick=async()=>{
   if(!SHEET_URL)return;
@@ -153,9 +156,10 @@ $("send").onclick=async()=>{
   const me={name:$("name").value.trim(),group:grp,net,slots:[...sel]};
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"tdslots"},me))});
+    if(!(await load())){alert("تعذّر الاتصال بخادم الاستبيان فلم تُحفظ إجابتك. حدّث الصفحة وأعد المحاولة أو أبلغ الأستاذ.");$("send").textContent="إرسال اختياري";check();return}
     try{localStorage.setItem("td.me",JSON.stringify(me))}catch(e){}
     $("thx").classList.remove("hide");scrollTo({top:0,behavior:"smooth"});
-    await load();prev=me;render();
+    prev=me;render();
   }catch(e){alert("تعذّر الإرسال، تأكد من اتصالك بالإنترنت وأعد المحاولة.")}
   $("send").textContent="إرسال اختياري";check();
 };
