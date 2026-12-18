@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استبيان أوقات حصة الأعمال الموجهة (أونلاين)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--tx:#1a2233;--mut:#5d687c;--navy:#17294d;--navy2:#22407a;--gold:#a8832c;--bd:#cfd6e2;--ok:#17703a;--okb:#e4f3ea;--no:#a52a1f;--nob:#fbe9e7;--sel:#e7edf9;--cs:78%;--cl:64%;--ct:#10192b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141d;--card:#18202d;--tx:#e9edf4;--mut:#9aa6ba;--navy:#0c1730;--navy2:#8fa9e6;--gold:#d2ad55;--bd:#2f3a4e;--ok:#6fd49a;--okb:#12301f;--no:#ff9a90;--nob:#3a1b18;--sel:#1f2c47;--cs:60%;--cl:34%;--ct:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.8 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:18px 16px;text-align:center}
+header small{display:block;color:#c9d3ea;font-size:13px}
+header h1{font:700 26px/1.5 Amiri,"Times New Roman",serif;margin:2px 0}
+main{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:22px;margin-bottom:16px}
+.card h2{font:700 21px/1.6 Amiri,serif;margin:0 0 6px;color:var(--navy2)}
+.mut{color:var(--mut);font-size:14px}
+.q{font-weight:600;margin:18px 0 4px}
+input[type=text]{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:5px;background:var(--bg);color:var(--tx)}
+input:focus,button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:block;background:var(--navy);color:#fff;border:0;border-radius:5px;padding:12px 24px;font-weight:600;width:100%;margin-top:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:transparent;color:var(--navy2);border:1px solid var(--navy2)}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:5px;padding:11px 14px;margin:8px 0;font-size:17px}
+.opt .mk{flex:none;width:20px;height:20px;border:2px solid var(--mut);border-radius:50%}
+.opt.s{background:var(--sel);border-color:var(--navy2)}.opt.s .mk{background:var(--navy2);border-color:var(--navy2)}
+.warn{background:var(--nob);border:1px solid var(--no);color:var(--no);border-radius:5px;padding:10px 14px;margin-bottom:14px;font-size:14.5px}
+.thanks{background:var(--okb);border:1px solid var(--ok);color:var(--ok);border-radius:5px;padding:10px 14px;margin-bottom:14px;font-weight:600}
+.note{border:1px solid var(--gold);border-inline-start-width:5px;background:var(--bg);border-radius:4px;padding:10px 14px;margin:14px 0 0;font-size:14.5px}
+.hide{display:none!important}
+
+.grid{display:grid;grid-template-columns:62px repeat(5,1fr);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:8px}
+.hd{background:transparent;border:0;font-weight:600;font-size:13px;color:var(--navy2);padding:6px 2px;text-align:center;line-height:1.3}
+.cell{min-height:42px;border:1px solid var(--bd);border-radius:6px;background:hsl(var(--h,0) var(--cs) var(--cl));color:var(--ct);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:2px}
+.cell.e{background:var(--card);color:var(--mut)}
+.cell.s{outline:3px solid var(--navy2);outline-offset:-2px}
+.leg{height:10px;border-radius:5px;margin:12px 0 2px;background:linear-gradient(to left,hsl(0 var(--cs) var(--cl)),hsl(40 var(--cs) var(--cl)),hsl(80 var(--cs) var(--cl)),hsl(120 var(--cs) var(--cl)))}
+.legt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1.5px solid var(--bd);background:var(--card);border-radius:20px;padding:2px 14px;font-size:14.5px}
+.chip.s{background:var(--sel);border-color:var(--navy2);font-weight:600}
+.top li{margin:2px 0}
+</style>
+</head>
+<body>
+<header>
+  <small>المدرسة العليا للأساتذة - ملحقة الوادي</small>
+  <h1>استبيان: أوقات حصة الأعمال الموجهة أونلاين</h1>
+  <small>المقياس: الأعمال الموجهة (TD) فيزياء 1</small>
+  <small>الأستاذ: أنس عبد الصمد بوطهرة</small>
+</header>
+<main>
+<div id="warn" class="warn hide">لم يُضبط رابط الجدول (SHEET_URL) بعد، لن تُسجَّل الإجابات.</div>
+<section class="card">
+  <div id="thx" class="thanks hide">✓ تم تسجيل اختيارك، شكرًا لك. يمكنك تعديله بإعادة الإرسال بالاسم نفسه.</div>
+  <div id="cls" class="warn hide">🔒 أُغلق الاستبيان، شكرًا لمن شارك. سيعلن الأستاذ الموعد قريبًا.</div>
+  <h2>اختر أوقاتك المناسبة لحصة الأعمال الموجهة (أونلاين)</h2>
+  <div class="mut">المس الخانات التي تناسبك (يمكنك السحب لتحديد عدة خانات، والمس اسم اليوم أو الساعة لتحديد العمود أو الصف كاملًا). تتلوّن الخانة من الأحمر (اختيار واحد) نحو الأخضر كلما زاد عدد من اختارها، فاختر الأوقات الأكثر اتفاقًا إن أمكن.</div>
+
+  <div class="q">الاسم واللقب <span style="color:var(--no)">*</span></div>
+  <input type="text" id="name" autocomplete="name" maxlength="80">
+  <div class="q">الفوج <span style="color:var(--no)">*</span></div>
+  <div id="g"></div>
+
+  <div class="q">الأوقات المناسبة لك <span style="color:var(--no)">*</span></div>
+  <div class="mut">عرض نتائج:</div>
+  <div class="chips" id="flt"></div>
+  <div class="grid" id="grid"></div>
+  <div class="leg"></div>
+  <div class="legt"><span>اختيار واحد</span><span>الأكثر اختيارًا</span></div>
+  <div class="mut" style="margin-top:8px">الإطار السميك ✓ يدل على اختيارك. <span id="info"></span></div>
+  <div class="note"><b>الأفضل حاليًا:</b><ol class="top" id="top" style="margin:4px 0 0;padding-inline-start:22px"></ol></div>
+
+  <div class="q">هل تواجه مشاكل في الاتصال بالإنترنت؟ <span style="color:var(--no)">*</span></div>
+  <div id="net"></div>
+
+  <button class="btn" id="send" disabled>إرسال اختياري</button>
+  <button class="btn alt" id="clr">مسح اختياري</button>
+  <div class="mut" style="margin-top:12px">يظهر اسمك للأستاذ فقط، وتظهر للجميع أعداد الاختيارات دون أسماء. إن أعدت الإرسال بالاسم نفسه تُحتسب آخر إجابة لك. تتحدّث الألوان تلقائيًا كل نصف دقيقة.</div>
+</section>
+</main>
+<script>
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzCcNbAQoYgREFtoV5WcpsdyWAkoSBArgRPnO4cGN2MYxAeZJUNa8LKtsmOU_jiGgN1/exec";
+const DAYS=[["sun","الأحد"],["mon","الاثنين"],["tue","الثلاثاء"],["wed","الأربعاء"],["thu","الخميس"]],HRS=[8,9,10,11,12,13,14,15,16];
+const GR=[["1","الفوج الأول"],["2","الفوج الثاني"]],NET=[["ok","لا، اتصالي جيد"],["some","أحيانًا"],["bad","نعم، أواجه مشاكل في الاتصال"]];
+const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
+const key=(d,h)=>d+"-"+p2(h),hl=h=>p2(h)+":00 – "+p2(h+1)+":00",dn=Object.fromEntries(DAYS);
+let sel=new Set(),data=null,filt=0,grp="",net="",paint=null,isClosed=false,prev=null;
+try{prev=JSON.parse(localStorage.getItem("td.me"))}catch(e){}
+if(!SHEET_URL)$("warn").classList.remove("hide");
+
+function pick(box,items,onPick){items.forEach(it=>{
+  const b=document.createElement("button");b.type="button";b.className="opt";
+  b.innerHTML="<span class='mk'></span><span></span>";b.children[1].textContent=it[1];
+  b.onclick=()=>{onPick(it[0]);[...box.children].forEach(c=>c.classList.toggle("s",c===b))};box.appendChild(b)})}
+pick($("g"),GR,v=>{grp=v;render();check()});
+pick($("net"),NET,v=>{net=v;check()});
+[["0","الكل"],["1","الفوج الأول"],["2","الفوج الثاني"]].forEach(f=>{
+  const b=document.createElement("button");b.type="button";b.className="chip"+(f[0]==="0"?" s":"");b.textContent=f[1];
+  b.onclick=()=>{filt=+f[0];[...$("flt").children].forEach(c=>c.classList.toggle("s",c===b));render()};$("flt").appendChild(b)});
+
+/* الجدول */
+const cells={};
+function hd(txt,fn){const b=document.createElement("button");b.type="button";b.className="hd";b.textContent=txt;b.onclick=fn;$("grid").appendChild(b)}
+function setMany(keys){const all=keys.every(k=>sel.has(k));keys.forEach(k=>all?sel.delete(k):sel.add(k));render();check()}
+hd("",()=>{});
+DAYS.forEach(d=>hd(d[1],()=>setMany(HRS.map(h=>key(d[0],h)))));
+HRS.forEach(h=>{
+  hd(p2(h)+"–"+p2(h+1),()=>setMany(DAYS.map(d=>key(d[0],h))));
+  DAYS.forEach(d=>{const k=key(d[0],h),b=document.createElement("button");
+    b.type="button";b.className="cell e";b.dataset.k=k;b.setAttribute("aria-pressed","false");
+    b.onclick=e=>{if(e.detail===0){sel.has(k)?sel.delete(k):sel.add(k);render();check()}}; // لوحة المفاتيح
+    $("grid").appendChild(b);cells[k]=b});
+});
+function apply(k){if(!k||isClosed)return;paint?sel.add(k):sel.delete(k);render();check()}
+$("grid").addEventListener("pointerdown",e=>{const c=e.target.closest(".cell");if(!c||isClosed)return;e.preventDefault();paint=!sel.has(c.dataset.k);apply(c.dataset.k)});
+$("grid").addEventListener("pointermove",e=>{if(paint===null)return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest(".cell");if(c)apply(c.dataset.k)});
+["pointerup","pointercancel"].forEach(t=>addEventListener(t,()=>{paint=null}));
+
+/* العدّ والتلوين: الاختيارات المخزّنة (دون إجابتي السابقة) + اختياري الحالي */
+const mine=()=>!!prev&&(filt===0||String(filt)===prev.group), now=()=>sel.size>0&&(filt===0||String(filt)===grp);
+function cnt(k){const a=data&&data.c[k]?data.c[k][filt]:0;return Math.max(0,a-(mine()&&prev.slots.includes(k)?1:0))+(sel.has(k)&&now()?1:0)}
+function render(){
+  const cs={};let max=0;Object.keys(cells).forEach(k=>{cs[k]=cnt(k);if(cs[k]>max)max=cs[k]});
+  Object.keys(cells).forEach(k=>{const b=cells[k],c=cs[k],s=sel.has(k);
+    b.classList.toggle("e",!c);b.classList.toggle("s",s);b.setAttribute("aria-pressed",s);
+    b.style.setProperty("--h",max>1?Math.round(120*(c-1)/(max-1)):0);
+    b.textContent=(s?"✓ ":"")+(c||"");
+    b.setAttribute("aria-label",dn[k.slice(0,3)]+" "+hl(+k.slice(4))+": "+c)});
+  const n=Math.max(0,(data?data.n[filt]:0)-(mine()?1:0))+(now()?1:0);
+  $("info").textContent="عدد المشاركين: "+n;
+  const order=k=>DAYS.findIndex(d=>d[0]===k.slice(0,3))*100+ +k.slice(4);
+  const top=Object.keys(cs).filter(k=>cs[k]>0).sort((a,b)=>cs[b]-cs[a]||order(a)-order(b)).slice(0,3);
+  $("top").innerHTML=top.length?top.map(k=>"<li>"+dn[k.slice(0,3)]+" <bdi dir='rtl'>"+hl(+k.slice(4))+"</bdi> — "+cs[k]+" ("+Math.round(cs[k]/Math.max(n,1)*100)+"%)</li>").join(""):"<li class='mut'>لا اختيارات بعد، كن أول من يختار.</li>";
+}
+function check(){$("send").disabled=isClosed||!($("name").value.trim().length>=3&&grp&&net&&sel.size)}
+$("name").oninput=check;
+$("clr").onclick=()=>{sel.clear();render();check()};
+
+async function load(){
+  if(!SHEET_URL)return;
+  try{const r=await fetch(SHEET_URL+"?action=td_counts&t="+Date.now());data=await r.json();
+    if(data.closed){isClosed=true;$("cls").classList.remove("hide");check()}
+    render()}catch(e){}
+}
+$("send").onclick=async()=>{
+  if(!SHEET_URL)return;
+  $("send").disabled=true;$("send").textContent="جارٍ الإرسال…";
+  const me={name:$("name").value.trim(),group:grp,net,slots:[...sel]};
+  try{
+    await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"tdslots"},me))});
+    try{localStorage.setItem("td.me",JSON.stringify(me))}catch(e){}
+    $("thx").classList.remove("hide");scrollTo({top:0,behavior:"smooth"});
+    await load();prev=me;render();
+  }catch(e){alert("تعذّر الإرسال، تأكد من اتصالك بالإنترنت وأعد المحاولة.")}
+  $("send").textContent="إرسال اختياري";check();
+};
+/* استعادة إجابتي السابقة من هذا الجهاز */
+if(prev){$("name").value=prev.name||"";prev.slots.forEach(k=>cells[k]&&sel.add(k));grp=prev.group;net=prev.net;
+  [...$("g").children].forEach((c,i)=>c.classList.toggle("s",GR[i][0]===grp));
+  [...$("net").children].forEach((c,i)=>c.classList.toggle("s",NET[i][0]===net))}
+render();check();load();
+setInterval(()=>{if(!document.hidden)load()},30000);
+</script>
+</body>
+</html>
