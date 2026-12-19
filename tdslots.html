@@ -33,8 +33,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .note{border:1px solid var(--gold);border-inline-start-width:5px;background:var(--bg);border-radius:4px;padding:10px 14px;margin:14px 0 0;font-size:14.5px}
 .hide{display:none!important}
 
-.grid{display:grid;grid-template-columns:62px repeat(5,1fr);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:8px}
-.hd{background:transparent;border:0;font-weight:600;font-size:13px;color:var(--navy2);padding:6px 2px;text-align:center;line-height:1.3}
+.grid{display:grid;grid-template-columns:46px repeat(7,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:8px}
+.hd{background:transparent;border:0;font-weight:600;font-size:12px;color:var(--navy2);padding:6px 0;text-align:center;line-height:1.3}
 .cell{min-height:42px;border:1px solid var(--bd);border-radius:6px;background:hsl(var(--h,0) var(--cs) var(--cl));color:var(--ct);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:2px}
 .cell.e{background:var(--card);color:var(--mut)}
 .cell.s{outline:3px solid var(--navy2);outline-offset:-2px}
@@ -44,6 +44,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip{border:1.5px solid var(--bd);background:var(--card);border-radius:20px;padding:2px 14px;font-size:14.5px}
 .chip.s{background:var(--sel);border-color:var(--navy2);font-weight:600}
 .top li{margin:2px 0}
+@media (max-width:480px){main{padding:12px 6px 30px}.card{padding:16px 10px}.hd{font-size:10.5px}.cell{font-size:13px;min-height:38px}}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </header>
 <main>
 <div id="warn" class="warn hide">لم يُضبط رابط الجدول (SHEET_URL) بعد، لن تُسجَّل الإجابات.</div>
-<div id="srv" class="warn hide">⚠️ تعذّر الاتصال بخادم الاستبيان، فقد لا تُحفظ إجابتك. حدّث الصفحة بعد قليل أو أبلغ الأستاذ.</div>
+<div id="srv" class="warn hide">⚠️ تعذّر الاتصال بخادم الاستبيان أو أنه لم يُحدَّث، فقد لا تُحفظ إجابتك. حدّث الصفحة بعد قليل أو أبلغ الأستاذ.</div>
 <section class="card">
   <div id="thx" class="thanks hide">✓ تم تسجيل اختيارك، شكرًا لك. يمكنك تعديله بإعادة الإرسال بالاسم نفسه.</div>
   <div id="cls" class="warn hide">🔒 أُغلق الاستبيان، شكرًا لمن شارك. سيعلن الأستاذ الموعد قريبًا.</div>
@@ -86,10 +87,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 </main>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxdmSQjawCrX_Vr5zzLHXMdHnz6eqSQKy9CRDuzV_FjqU42msQpoPoA7whAik542AkG/exec";
-const DAYS=[["sun","الأحد"],["mon","الاثنين"],["tue","الثلاثاء"],["wed","الأربعاء"],["thu","الخميس"]],HRS=[8,9,10,11,12,13,14,15,16];
+const DAYS=[["sun","أحد","الأحد"],["mon","اثنين","الاثنين"],["tue","ثلاثاء","الثلاثاء"],["wed","أربعاء","الأربعاء"],["thu","خميس","الخميس"],["fri","جمعة","الجمعة"],["sat","سبت","السبت"]],HRS=[8,9,10,11,12,13,14,15,16];
 const GR=[["1","الفوج الأول"],["2","الفوج الثاني"]],NET=[["ok","لا، اتصالي جيد"],["some","أحيانًا"],["bad","نعم، أواجه مشاكل في الاتصال"]];
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,"0");
-const key=(d,h)=>d+"-"+p2(h),hl=h=>p2(h)+":00 – "+p2(h+1)+":00",dn=Object.fromEntries(DAYS);
+const key=(d,h)=>d+"-"+p2(h),hl=h=>p2(h)+":00 – "+p2(h+1)+":00",dn=Object.fromEntries(DAYS.map(d=>[d[0],d[2]]));
 let sel=new Set(),data=null,filt=0,grp="",net="",paint=null,isClosed=false,prev=null;
 try{prev=JSON.parse(localStorage.getItem("td.me"))}catch(e){}
 if(!SHEET_URL)$("warn").classList.remove("hide");
@@ -145,7 +146,7 @@ $("clr").onclick=()=>{sel.clear();render();check()};
 async function load(){
   if(!SHEET_URL)return false;
   try{const r=await fetch(SHEET_URL+"?action=td_counts&t="+Date.now());const d=await r.json();
-    if(!d||!d.n)throw 0;
+    if(!d||!d.n||!d.days||DAYS.some(x=>!d.days.includes(x[0])))throw 0;
     data=d;$("srv").classList.add("hide");
     if(data.closed){isClosed=true;$("cls").classList.remove("hide");check()}
     render();return true}catch(e){$("srv").classList.remove("hide");return false}
@@ -156,7 +157,7 @@ $("send").onclick=async()=>{
   const me={name:$("name").value.trim(),group:grp,net,slots:[...sel]};
   try{
     await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"tdslots"},me))});
-    if(!(await load())){alert("تعذّر الاتصال بخادم الاستبيان فلم تُحفظ إجابتك. حدّث الصفحة وأعد المحاولة أو أبلغ الأستاذ.");$("send").textContent="إرسال اختياري";check();return}
+    if(!(await load())){alert("تعذّر الاتصال بخادم الاستبيان (أو أنه لم يُحدَّث) فلم تُحفظ إجابتك. حدّث الصفحة وأعد المحاولة أو أبلغ الأستاذ.");$("send").textContent="إرسال اختياري";check();return}
     try{localStorage.setItem("td.me",JSON.stringify(me))}catch(e){}
     $("thx").classList.remove("hide");scrollTo({top:0,behavior:"smooth"});
     prev=me;render();
